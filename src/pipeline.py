@@ -1,7 +1,8 @@
 """
 Video detection pipeline (Step 2) — the core of our part of the project.
 
-    video → sample frames → Gemini detection (+ bounding boxes)
+    video → sample frames → skip near-identical frames locally (no API call)
+          → Gemini detection (+ bounding boxes)
           → deduplicate (same problem across frames) → annotate + GPS
           → problems.json  (consumed by the teammate's map; see
                              docs/integration_contract.md)
@@ -23,6 +24,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import cv2
+import numpy as np
 from dotenv import load_dotenv
 from PIL import Image
 
@@ -45,7 +47,20 @@ def _cv2_to_pil(frame) -> Image.Image:
     return Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
 
 
-def process_video(video_path: str, sample_fps: float, merge_gap: float, out_dir: Path):
+def _scene_signature(frame):
+    """Tiny grayscale fingerprint of a frame for cheap, local comparison."""
+    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+    return cv2.resize(gray, (64, 64)).astype("int16")
+
+
+def _scene_diff(a, b) -> float:
+    """Mean absolute pixel difference (0–255) between two signatures.
+    Small = nearly identical scene (e.g. car stopped); large = scene moved on."""
+    return float(np.mean(np.abs(a - b)))
+
+
+def process_video(video_path: str, sample_fps: float, merge_gap: float,
+                  scene_threshold: float, out_dir: Path):
     cap = cv2.VideoCapture(video_path)
     if not cap.isOpened():
         sys.exit(f"Could not open video: {video_path}")
@@ -58,19 +73,32 @@ def process_video(video_path: str, sample_fps: float, merge_gap: float, out_dir:
     base_time = datetime.now(timezone.utc)
 
     print(f"Video: {video_fps:.1f} fps, {total_frames} frames, ~{duration:.0f}s")
-    print(f"Sampling every {step} frames (~{sample_fps} fps)\n")
+    print(f"Sampling every {step} frames (~{sample_fps} fps); "
+          f"scene-change threshold {scene_threshold}\n")
 
     kept: list[dict] = []         # final deduplicated problems
     open_clusters: dict = {}      # category → currently-open problem record
-    frame_idx, sampled = 0, 0
+    last_sig = None               # signature of the last frame we sent to Gemini
+    frame_idx, analyzed, skipped = 0, 0, 0
 
     while True:
         ok, frame = cap.read()
         if not ok:
             break
         if frame_idx % step == 0:
-            sampled += 1
             t_sec = frame_idx / video_fps
+            sig = _scene_signature(frame)
+
+            # Filter A (local, no API): skip frames that barely changed since the
+            # last analyzed one (car stopped, identical scene) — saves a Gemini call.
+            if last_sig is not None and _scene_diff(sig, last_sig) < scene_threshold:
+                skipped += 1
+                print(f"  frame @ {t_sec:5.1f}s  ↩ skipped (scene unchanged)")
+                frame_idx += 1
+                continue
+            last_sig = sig
+
+            analyzed += 1
             lat, lng = route.at(t_sec / duration)
             ok_enc, buf = cv2.imencode(".jpg", frame)
             problems = detect_problems(buf.tobytes()) if ok_enc else []
@@ -82,7 +110,8 @@ def process_video(video_path: str, sample_fps: float, merge_gap: float, out_dir:
 
     cap.release()
     _write_outputs(kept, out_dir)
-    print(f"\n✅ {sampled} frames analyzed → {len(kept)} unique problem(s) after dedup")
+    print(f"\n✅ {analyzed} frames analyzed, {skipped} skipped locally (no API call) "
+          f"→ {len(kept)} unique problem(s) after dedup")
 
 
 def _cluster(kept, open_clusters, p, lat, lng, t_sec, base_time, frame, merge_gap):
@@ -155,6 +184,9 @@ def main():
     ap.add_argument("--fps", type=float, default=1.0, help="frames sampled per second (default 1.0)")
     ap.add_argument("--merge-gap", type=float, default=3.0,
                     help="seconds: same category within this gap = one problem (default 3.0)")
+    ap.add_argument("--scene-threshold", type=float, default=6.0,
+                    help="skip frames whose mean pixel diff (0-255) vs the last "
+                         "analyzed frame is below this (default 6.0; 0 disables)")
     ap.add_argument("--out", default=".", help="output directory (default: current)")
     args = ap.parse_args()
 
@@ -162,7 +194,7 @@ def main():
     if args.image:
         process_image(args.input, out_dir)
     else:
-        process_video(args.input, args.fps, args.merge_gap, out_dir)
+        process_video(args.input, args.fps, args.merge_gap, args.scene_threshold, out_dir)
 
 
 if __name__ == "__main__":

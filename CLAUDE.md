@@ -196,7 +196,7 @@ keeps calls low; pre-processing offline avoids hitting limits live during the de
 - [x] **Step 0** — Validate AI detection on a single photo (`src/detect.py`).
 - [x] **Step 0.5** — Verify Gemini returns bounding boxes; draw them (`src/detect_boxes.py`).
 - [x] **Step 1** — Agree the integration contract: REST API (`docs/integration_contract.md`).
-- [x] **Step 2** — Video ingestion (`src/pipeline.py`): frames → AI → temporal dedup → annotated photos + GPS → `problems.json`. Tested end-to-end.
+- [x] **Step 2** — Video ingestion (`src/pipeline.py`): frames → **local scene-change filter (skips near-identical frames, no API call)** → AI → temporal dedup → annotated photos + GPS → `problems.json`. Tested end-to-end.
 - [ ] **Step 3** — Expose output via REST API (FastAPI) per the contract: `GET /problems`, `/photos/{id}.jpg`.
 - [ ] **Step 4** — Live detection mode (process video during the pitch).
 - [ ] **Step 5** — Integrate with the teammate's map & test end-to-end.
