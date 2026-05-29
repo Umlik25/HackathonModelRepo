@@ -1,0 +1,31 @@
+# Secrets — NEVER commit your real API key
+.env
+
+# Test media (large / personal photos & videos)
+test.jpg
+test.jpeg
+test.png
+*.mp4
+*.mov
+samples/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Claude Code local (machine-specific) settings
+.claude/settings.local.json
+
+# Local database (will be regenerated)
+*.db
+*.sqlite3
