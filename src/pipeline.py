@@ -172,9 +172,10 @@ def process_image(image_path: str, out_dir: Path):
     problems = detect_problems(path.read_bytes())
     print(json.dumps({"problems": problems}, indent=2, ensure_ascii=False))
     annotated = draw_boxes(Image.open(path), problems)
-    out = path.with_name(f"{path.stem}_annotated.jpg")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out = out_dir / f"{path.stem}_annotated.jpg"
     annotated.save(out, quality=90)
-    print(f"\n✅ {len(problems)} problem(s). Annotated image: {out.name}")
+    print(f"\n✅ {len(problems)} problem(s). Annotated image: {out}")
 
 
 def main():
@@ -187,7 +188,7 @@ def main():
     ap.add_argument("--scene-threshold", type=float, default=6.0,
                     help="skip frames whose mean pixel diff (0-255) vs the last "
                          "analyzed frame is below this (default 6.0; 0 disables)")
-    ap.add_argument("--out", default=".", help="output directory (default: current)")
+    ap.add_argument("--out", default="output", help="output directory (default: output/)")
     args = ap.parse_args()
 
     out_dir = Path(args.out)

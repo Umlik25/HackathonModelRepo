@@ -119,11 +119,13 @@ Hackathon/
 │   ├── detector.py          # core: image → Gemini → problems + bbox; draw boxes
 │   ├── gps.py               # GPS: simulated Narimanov route (real-extraction TODO)
 │   └── pipeline.py          # video → frames → detect → dedup → photos + problems.json
-└── docs/
-    ├── requirements_en.md   # full English translation of the rules
-    └── integration_contract.md  # REST API spec for the teammate's map
+├── docs/
+│   ├── requirements_en.md   # full English translation of the rules
+│   └── integration_contract.md  # REST API spec for the teammate's map
+├── samples/                 # test INPUT media (photos/videos), gitignored
+└── output/                  # generated results: problems.json + photos/, gitignored
 ```
-Generated at runtime (gitignored): `problems.json`, `photos/`, `*_annotated.jpg`.
+The pipeline reads inputs from anywhere and writes results into `output/` by default.
 *(The REST API server that exposes the contract will be added under `src/` next.)*
 
 ---
@@ -135,9 +137,9 @@ cd /Users/muradnuraliyev/Desktop/Hackathon
 pip3 install -r requirements.txt        # install deps (already done)
 echo "GEMINI_API_KEY=your_key_here" > .env   # create .env with your Gemini key
 
-python3 src/pipeline.py video.mp4            # process a video → problems.json + photos/
-python3 src/pipeline.py video.mp4 --fps 1.0  # sample rate (frames/sec, default 1.0)
-python3 src/pipeline.py --image test.jpg     # single-image mode (quick test)
+python3 src/pipeline.py samples/test_clip.mp4        # video → output/problems.json + output/photos/
+python3 src/pipeline.py samples/test_clip.mp4 --fps 1.0   # sample rate (frames/sec)
+python3 src/pipeline.py --image samples/test.jpg     # single-image mode (quick test)
 ```
 
 Get a free key at https://aistudio.google.com → **Get API Key**.
