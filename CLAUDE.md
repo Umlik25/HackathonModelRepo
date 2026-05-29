@@ -113,8 +113,7 @@ also the only surviving copy of the rules, as the original PDF is no longer on d
 Hackathon/
 ├── CLAUDE.md                # ← this file: source of truth
 ├── requirements.txt         # Python dependencies
-├── .env.example             # template for the API key
-├── .env                     # real key (gitignored, you create this)
+├── .env                     # GEMINI_API_KEY=... (gitignored, you create this)
 ├── .gitignore
 ├── src/
 │   └── detect.py            # STEP 0: image → Gemini → JSON problems
@@ -130,27 +129,75 @@ Hackathon/
 ```bash
 cd /Users/muradnuraliyev/Desktop/Hackathon
 pip3 install -r requirements.txt        # install deps (already done)
-cp .env.example .env                    # then paste your Gemini key into .env
-python3 src/detect.py test.jpg          # Step 0: detect problems in one photo
+echo "GEMINI_API_KEY=your_key_here" > .env   # create .env with your Gemini key
+python3 src/detect.py test.jpg               # Step 0: detect problems in one photo
 ```
 
 Get a free key at https://aistudio.google.com → **Get API Key**.
 
 ---
 
-## 7. Roadmap
+## 7. Video Pipeline Plan (agreed 2026-05-29)
 
-- [x] **Step 0** — Validate AI detection on a single photo (`src/detect.py`).
-- [ ] **Step 1** — End-to-end slice: `photo → AI → SQLite → point on a map`.
-- [ ] **Step 2** — Video support: split into frames, run pipeline per frame.
-- [ ] **Step 3** — Agent pipeline: dedupe → prioritize → auto-assign → track.
-- [ ] **Step 4** — Dashboard + live situation map (UI polish).
-- [ ] **Step 5** — Preventive layer (weather API) + auto-verification of fixes.
-- [ ] **Step 6** — Demo data + 5-minute pitch.
+**The demo:** a dashcam video filmed in Narimanov district. Car drives → AI
+auto-detects every urban problem → results appear on the map/dashboard
+automatically. (Dashboard is built later; for now assume it exists.)
+
+**Flow:**
+```
+Narimanov dashcam video
+  → [1] sample ~1 frame/sec (NOT every frame — avoids duplicates & cost)
+  → [2] each frame → Gemini → problems[] {category, severity,
+                                           bbox [ymin,xmin,ymax,xmax] 0–1000,
+                                           confidence}
+  → [3] deduplicate (same object across frames: GPS proximity + category,
+                     and/or bounding-box IoU)
+  → [4] pick best frame, draw bbox + label → evidence photo (+ GPS + timestamp)
+  → [5] push to dashboard / live map
+```
+
+**Agreed decisions:**
+| Topic | Decision |
+|-------|----------|
+| **GPS source** | Extract embedded GPS from the video (EXIF / GPMF / subtitle track). ⚠️ Verify the real video has it; fallback = simulated route along a real Narimanov street. |
+| **Demo mode** | Build **BOTH**: (1) pre-processed + synced replay = safe primary, looks live; (2) true live detection during the pitch = wow-factor, riskier. |
+| **Evidence photo** | Full freeze-frame with a **bounding box + label** drawn per problem; color by severity. |
+
+**Bounding boxes:** Gemini returns normalized `[ymin,xmin,ymax,xmax]` (0–1000);
+draw with PIL. **Verify this on one frame (test.jpg) before building the pipeline.**
+
+**Rate limits / cost:** free tier caps requests-per-minute → sampling at ~1 fps
+keeps calls low; pre-processing offline avoids hitting limits live during the demo.
 
 ---
 
-## 8. Working Conventions
+## 8. Scope & Ownership (IMPORTANT)
+
+**We own the detection ENGINE only. A teammate builds the map / dashboard.**
+
+- ✅ **Our job:** the video → AI detection pipeline that outputs structured
+  problems (category, severity, bounding box, annotated photo, GPS, timestamp),
+  plus a clean **integration interface** the teammate's map consumes.
+- ❌ **Not our job:** the map UI, the dashboard UI (the teammate writes those).
+
+**Integration contract: REST API (FastAPI).** Full spec in
+`docs/integration_contract.md`. The teammate's map calls `GET /problems`
+(+ `/photos/{id}.jpg`, and optional `/problems/stream` for live mode).
+
+## 9. Roadmap
+
+- [x] **Step 0** — Validate AI detection on a single photo (`src/detect.py`).
+- [x] **Step 0.5** — Verify Gemini returns bounding boxes; draw them (`src/detect_boxes.py`).
+- [x] **Step 1** — Agree the integration contract: REST API (`docs/integration_contract.md`).
+- [ ] **Step 2** — Video ingestion (offline): frames → AI → dedupe → annotated photos + GPS → structured output.
+- [ ] **Step 3** — Expose output via the agreed contract (JSON file / REST API / shared DB).
+- [ ] **Step 4** — Live detection mode (process video during the pitch).
+- [ ] **Step 5** — Integrate with the teammate's map & test end-to-end.
+- [ ] **Step 6** — Demo polish + 5-minute pitch.
+
+---
+
+## 10. Working Conventions
 
 - **Prove the risky part first.** Validate the AI core before building UI.
 - **Working prototype > polish.** 30 points ride on something that actually runs.

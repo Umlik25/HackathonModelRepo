@@ -4,8 +4,8 @@ STEP 0 — The heart of the project (Google Gemini version).
 Goal: prove that an AI can LOOK at a street photo and return a structured
 list of urban problems. If this works, the whole "AI patrol" idea works.
 
-Usage:
-    python3 detect.py path/to/street_photo.jpg
+Usage (run from the project root):
+    python3 src/detect.py path/to/street_photo.jpg
 
 It prints a clean JSON list of detected problems.
 """
@@ -21,7 +21,7 @@ from google.genai import types
 
 load_dotenv()  # reads GEMINI_API_KEY from the .env file
 
-MODEL = "gemini-2.5-flash"  # fast, free-tier friendly, strong vision — ideal for a hackathon
+MODEL = "gemini-3.5-flash"  # fast, free-tier friendly, strong vision — ideal for a hackathon
 
 # The 16 official problem categories from the hackathon PDF.
 CATEGORIES = [
