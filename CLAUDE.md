@@ -116,11 +116,15 @@ Hackathon/
 ├── .env                     # GEMINI_API_KEY=... (gitignored, you create this)
 ├── .gitignore
 ├── src/
-│   └── detect.py            # STEP 0: image → Gemini → JSON problems
+│   ├── detector.py          # core: image → Gemini → problems + bbox; draw boxes
+│   ├── gps.py               # GPS: simulated Narimanov route (real-extraction TODO)
+│   └── pipeline.py          # video → frames → detect → dedup → photos + problems.json
 └── docs/
-    └── requirements_en.md   # full English translation of the rules
+    ├── requirements_en.md   # full English translation of the rules
+    └── integration_contract.md  # REST API spec for the teammate's map
 ```
-*(Backend, DB, and frontend modules will be added under `src/` as we build the slices.)*
+Generated at runtime (gitignored): `problems.json`, `photos/`, `*_annotated.jpg`.
+*(The REST API server that exposes the contract will be added under `src/` next.)*
 
 ---
 
@@ -130,7 +134,10 @@ Hackathon/
 cd /Users/muradnuraliyev/Desktop/Hackathon
 pip3 install -r requirements.txt        # install deps (already done)
 echo "GEMINI_API_KEY=your_key_here" > .env   # create .env with your Gemini key
-python3 src/detect.py test.jpg               # Step 0: detect problems in one photo
+
+python3 src/pipeline.py video.mp4            # process a video → problems.json + photos/
+python3 src/pipeline.py video.mp4 --fps 1.0  # sample rate (frames/sec, default 1.0)
+python3 src/pipeline.py --image test.jpg     # single-image mode (quick test)
 ```
 
 Get a free key at https://aistudio.google.com → **Get API Key**.
@@ -189,8 +196,8 @@ keeps calls low; pre-processing offline avoids hitting limits live during the de
 - [x] **Step 0** — Validate AI detection on a single photo (`src/detect.py`).
 - [x] **Step 0.5** — Verify Gemini returns bounding boxes; draw them (`src/detect_boxes.py`).
 - [x] **Step 1** — Agree the integration contract: REST API (`docs/integration_contract.md`).
-- [ ] **Step 2** — Video ingestion (offline): frames → AI → dedupe → annotated photos + GPS → structured output.
-- [ ] **Step 3** — Expose output via the agreed contract (JSON file / REST API / shared DB).
+- [x] **Step 2** — Video ingestion (`src/pipeline.py`): frames → AI → temporal dedup → annotated photos + GPS → `problems.json`. Tested end-to-end.
+- [ ] **Step 3** — Expose output via REST API (FastAPI) per the contract: `GET /problems`, `/photos/{id}.jpg`.
 - [ ] **Step 4** — Live detection mode (process video during the pitch).
 - [ ] **Step 5** — Integrate with the teammate's map & test end-to-end.
 - [ ] **Step 6** — Demo polish + 5-minute pitch.
