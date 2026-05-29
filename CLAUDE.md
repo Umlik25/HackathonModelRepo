@@ -46,7 +46,8 @@ The system must provide:
 `road_resurfacing`, `advertising_board`, `storefront`, `park_equipment`,
 `fountain`, `sidewalk_curb`, `construction_fence`, `lighting`.
 
-(See `Hackathon_Requirements_EN.md` for the full English description of each.)
+(See `docs/requirements_en.md` for the full English description of each — this is
+also the only surviving copy of the rules, as the original PDF is no longer on disk.)
 
 ### 2.3 Judging criteria — total 100 points
 | # | Criterion | Points | Focus |
@@ -110,17 +111,17 @@ The system must provide:
 
 ```
 Hackathon/
-├── CLAUDE.md                     # ← this file: source of truth
-├── START_HERE.md                 # Step 0 quickstart for the human
-├── Hackathon_Requirements_EN.md  # full English translation of the rules
-├── Hackathon_Rules.pdf           # original rules (Azerbaijani)
-├── detect.py                     # STEP 0: image → Gemini → JSON problems
-├── requirements.txt              # Python dependencies
-├── .env.example                  # template for the API key
-├── .env                          # real key (gitignored, you create this)
-└── .gitignore
+├── CLAUDE.md                # ← this file: source of truth
+├── requirements.txt         # Python dependencies
+├── .env.example             # template for the API key
+├── .env                     # real key (gitignored, you create this)
+├── .gitignore
+├── src/
+│   └── detect.py            # STEP 0: image → Gemini → JSON problems
+└── docs/
+    └── requirements_en.md   # full English translation of the rules
 ```
-*(Backend, DB, and frontend folders will be added as we build the slices.)*
+*(Backend, DB, and frontend modules will be added under `src/` as we build the slices.)*
 
 ---
 
@@ -130,7 +131,7 @@ Hackathon/
 cd /Users/muradnuraliyev/Desktop/Hackathon
 pip3 install -r requirements.txt        # install deps (already done)
 cp .env.example .env                    # then paste your Gemini key into .env
-python3 detect.py test.jpg              # Step 0: detect problems in one photo
+python3 src/detect.py test.jpg          # Step 0: detect problems in one photo
 ```
 
 Get a free key at https://aistudio.google.com → **Get API Key**.
@@ -139,7 +140,7 @@ Get a free key at https://aistudio.google.com → **Get API Key**.
 
 ## 7. Roadmap
 
-- [x] **Step 0** — Validate AI detection on a single photo (`detect.py`).
+- [x] **Step 0** — Validate AI detection on a single photo (`src/detect.py`).
 - [ ] **Step 1** — End-to-end slice: `photo → AI → SQLite → point on a map`.
 - [ ] **Step 2** — Video support: split into frames, run pipeline per frame.
 - [ ] **Step 3** — Agent pipeline: dedupe → prioritize → auto-assign → track.
