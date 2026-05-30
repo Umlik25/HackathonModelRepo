@@ -1,0 +1,46 @@
+{
+  "run_id": "Genclik_For_Gemini_10seconds_202605300417",
+  "created_at": "2026-05-30T10:44:13.748212+00:00",
+  "drafts": [
+    {
+      "draft_id": "Genclik_For_Gemini_10seconds_202605300417_iss_002",
+      "problem": {
+        "title": "Road surface damage detected",
+        "description": "AI patrol detected road surface damage confirmed across multiple video frames. Evidence image and tracked video are attached for admin review.",
+        "category": "road_damage",
+        "severity": "high",
+        "latitude": 40.406854,
+        "longitude": 49.845804,
+        "status": "open"
+      },
+      "source_issue_id": "Genclik_For_Gemini_10seconds_202605300417_iss_002",
+      "evidence_image": "output/final_runs/Genclik_For_Gemini_10seconds_202605300417/issues/Genclik_For_Gemini_10seconds_202605300417_iss_002.jpg",
+      "tracked_video": "output/final_runs/Genclik_For_Gemini_10seconds_202605300417/Genclik_For_Gemini_10seconds_202605300417_tracked.mp4",
+      "vlm_verified": false,
+      "vlm_reason": "VLM disabled; using confirmed CV issue.",
+      "needs_human_review": false,
+      "review_reason": null,
+      "admin_approval_status": "pending"
+    },
+    {
+      "draft_id": "Genclik_For_Gemini_10seconds_202605300417_iss_004",
+      "problem": {
+        "title": "Street litter detected",
+        "description": "AI patrol detected visible street litter confirmed across multiple video frames. Evidence image and tracked video are attached for admin review.",
+        "category": "street_cleanliness",
+        "severity": "medium",
+        "latitude": 40.410426,
+        "longitude": 49.855695,
+        "status": "open"
+      },
+      "source_issue_id": "Genclik_For_Gemini_10seconds_202605300417_iss_004",
+      "evidence_image": "output/final_runs/Genclik_For_Gemini_10seconds_202605300417/issues/Genclik_For_Gemini_10seconds_202605300417_iss_004.jpg",
+      "tracked_video": "output/final_runs/Genclik_For_Gemini_10seconds_202605300417/Genclik_For_Gemini_10seconds_202605300417_tracked.mp4",
+      "vlm_verified": false,
+      "vlm_reason": "VLM disabled; using confirmed CV issue.",
+      "needs_human_review": true,
+      "review_reason": null,
+      "admin_approval_status": "pending"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "run_id": "Genclik_For_Gemini_202605292155",
+  "created_at": "2026-05-30T10:54:24.149208+00:00",
+  "drafts": [
+    {
+      "draft_id": "Genclik_For_Gemini_202605292155_iss_002",
+      "problem": {
+        "title": "Road surface damage detected",
+        "description": "AI patrol detected road surface damage confirmed across multiple video frames. Evidence image and tracked video are attached for admin review.",
+        "category": "road_damage",
+        "severity": "high",
+        "latitude": 40.406613,
+        "longitude": 49.845112,
+        "status": "open"
+      },
+      "source_issue_id": "Genclik_For_Gemini_202605292155_iss_002",
+      "evidence_image": "output/final_runs/Genclik_For_Gemini_202605292155/issues/Genclik_For_Gemini_202605292155_iss_002.jpg",
+      "tracked_video": "output/final_runs/Genclik_For_Gemini_202605292155/Genclik_For_Gemini_202605292155_tracked.mp4",
+      "vlm_verified": false,
+      "vlm_reason": "VLM disabled; using confirmed CV issue.",
+      "needs_human_review": false,
+      "review_reason": null,
+      "admin_approval_status": "pending"
+    },
+    {
+      "draft_id": "Genclik_For_Gemini_202605292155_iss_003",
+      "problem": {
+        "title": "Road surface damage detected",
+        "description": "AI patrol detected road surface damage confirmed across multiple video frames. Evidence image and tracked video are attached for admin review.",
+        "category": "road_damage",
+        "severity": "high",
+        "latitude": 40.407483,
+        "longitude": 49.847555,
+        "status": "open"
+      },
+      "source_issue_id": "Genclik_For_Gemini_202605292155_iss_003",
+      "evidence_image": "output/final_runs/Genclik_For_Gemini_202605292155/issues/Genclik_For_Gemini_202605292155_iss_003.jpg",
+      "tracked_video": "output/final_runs/Genclik_For_Gemini_202605292155/Genclik_For_Gemini_202605292155_tracked.mp4",
+      "vlm_verified": false,
+      "vlm_reason": "VLM disabled; using confirmed CV issue.",
+      "needs_human_review": false,
+      "review_reason": null,
+      "admin_approval_status": "pending"
+    },
+    {
+      "draft_id": "Genclik_For_Gemini_202605292155_iss_004",
+      "problem": {
+        "title": "Road surface damage detected",
+        "description": "AI patrol detected road surface damage confirmed across multiple video frames. Evidence image and tracked video are attached for admin review.",
+        "category": "road_damage",
+        "severity": "high",
+        "latitude": 40.406719,
+        "longitude": 49.845418,
+        "status": "open"
+      },
+      "source_issue_id": "Genclik_For_Gemini_202605292155_iss_004",
+      "evidence_image": "output/final_runs/Genclik_For_Gemini_202605292155/issues/Genclik_For_Gemini_202605292155_iss_004.jpg",
+      "tracked_video": "output/final_runs/Genclik_For_Gemini_202605292155/Genclik_For_Gemini_202605292155_tracked.mp4",
+      "vlm_verified": false,
+      "vlm_reason": "VLM disabled; using confirmed CV issue.",
+      "needs_human_review": true,
+      "review_reason": null,
+      "admin_approval_status": "pending"
+    },
+    {
+      "draft_id": "Genclik_For_Gemini_202605292155_iss_005",
+      "problem": {
+        "title": "Road surface damage detected",
+        "description": "AI patrol detected road surface damage confirmed across multiple video frames. Evidence image and tracked video are attached for admin review.",
+        "category": "road_damage",
+        "severity": "high",
+        "latitude": 40.408924,
+        "longitude": 49.851399,
+        "status": "open"
+      },
+      "source_issue_id": "Genclik_For_Gemini_202605292155_iss_005",
+      "evidence_image": "output/final_runs/Genclik_For_Gemini_202605292155/issues/Genclik_For_Gemini_202605292155_iss_005.jpg",
+      "tracked_video": "output/final_runs/Genclik_For_Gemini_202605292155/Genclik_For_Gemini_202605292155_tracked.mp4",
+      "vlm_verified": false,
+      "vlm_reason": "VLM disabled; using confirmed CV issue.",
+      "needs_human_review": false,
+      "review_reason": null,
+      "admin_approval_status": "pending"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "run_id": "Genclik_For_Gemini_1_202605301255",
+  "created_at": "2026-05-30T10:52:55.856252+00:00",
+  "drafts": [
+    {
+      "draft_id": "Genclik_For_Gemini_1_202605301255_iss_002",
+      "problem": {
+        "title": "Road surface damage detected",
+        "description": "AI patrol detected road surface damage confirmed across multiple video frames. Evidence image and tracked video are attached for admin review.",
+        "category": "road_damage",
+        "severity": "high",
+        "latitude": 40.407674,
+        "longitude": 49.848064,
+        "status": "open"
+      },
+      "source_issue_id": "Genclik_For_Gemini_1_202605301255_iss_002",
+      "evidence_image": "output/final_runs/Genclik_For_Gemini_1_202605301255/issues/Genclik_For_Gemini_1_202605301255_iss_002.jpg",
+      "tracked_video": "output/final_runs/Genclik_For_Gemini_1_202605301255/Genclik_For_Gemini_1_202605301255_tracked.mp4",
+      "vlm_verified": false,
+      "vlm_reason": "VLM disabled; using confirmed CV issue.",
+      "needs_human_review": false,
+      "review_reason": null,
+      "admin_approval_status": "pending"
+    },
+    {
+      "draft_id": "Genclik_For_Gemini_1_202605301255_iss_003",
+      "problem": {
+        "title": "Road surface damage detected",
+        "description": "AI patrol detected road surface damage confirmed across multiple video frames. Evidence image and tracked video are attached for admin review.",
+        "category": "road_damage",
+        "severity": "high",
+        "latitude": 40.407884,
+        "longitude": 49.848623,
+        "status": "open"
+      },
+      "source_issue_id": "Genclik_For_Gemini_1_202605301255_iss_003",
+      "evidence_image": "output/final_runs/Genclik_For_Gemini_1_202605301255/issues/Genclik_For_Gemini_1_202605301255_iss_003.jpg",
+      "tracked_video": "output/final_runs/Genclik_For_Gemini_1_202605301255/Genclik_For_Gemini_1_202605301255_tracked.mp4",
+      "vlm_verified": false,
+      "vlm_reason": "VLM disabled; using confirmed CV issue.",
+      "needs_human_review": false,
+      "review_reason": null,
+      "admin_approval_status": "pending"
+    },
+    {
+      "draft_id": "Genclik_For_Gemini_1_202605301255_iss_004",
+      "problem": {
+        "title": "Garbage container issue detected",
+        "description": "AI patrol detected a possible garbage container issue. Evidence should be reviewed by an administrator before dispatch.",
+        "category": "garbage_container",
+        "severity": "medium",
+        "latitude": 40.410508,
+        "longitude": 49.855934,
+        "status": "open"
+      },
+      "source_issue_id": "Genclik_For_Gemini_1_202605301255_iss_004",
+      "evidence_image": "output/final_runs/Genclik_For_Gemini_1_202605301255/issues/Genclik_For_Gemini_1_202605301255_iss_004.jpg",
+      "tracked_video": "output/final_runs/Genclik_For_Gemini_1_202605301255/Genclik_For_Gemini_1_202605301255_tracked.mp4",
+      "vlm_verified": false,
+      "vlm_reason": "VLM disabled; using confirmed CV issue.",
+      "needs_human_review": true,
+      "review_reason": null,
+      "admin_approval_status": "pending"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "run_id": "Genclik_For_Gemini_202605292155",
+  "created_at": "2026-05-30T10:54:24.149208+00:00",
+  "rejected": [
+    {
+      "source_issue_id": "Genclik_For_Gemini_202605292155_iss_006",
+      "category": "street_cleanliness",
+      "reason": "Local final verifier rejected likely road lane marking/paint stripe.",
+      "confidence": 0.412,
+      "evidence_image": "output/final_runs/Genclik_For_Gemini_202605292155/candidate_evidence/Genclik_For_Gemini_202605292155_iss_006.jpg",
+      "vlm_provider": "local"
+    }
+  ]
+}

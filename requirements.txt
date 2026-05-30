@@ -1,4 +1,9 @@
-google-genai>=1.0.0
-python-dotenv>=1.0.0
-Pillow>=10.0.0
+# OpenWave — no-training multi-detector video pipeline (src/pipeline.py)
+ultralytics>=8.4.0          # YOLOv8 detectors + BoT-SORT/ByteTrack trackers
+lap>=0.5.12                 # required by the trackers
 opencv-python-headless>=4.8.0
+numpy>=1.24
+onnxruntime>=1.16.0        # local ONNX inference for pLitterStreet
+requests>=2.31.0           # optional VLM verification via NVIDIA/OpenAI-compatible API
+fastapi>=0.115.0            # minimal REST API for map/dashboard integration
+uvicorn[standard]>=0.30.0   # local API server

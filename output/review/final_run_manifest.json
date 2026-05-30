@@ -1,0 +1,66 @@
+[
+  {
+    "video_id": "Genclik_For_Gemini_10seconds_202605300351",
+    "issues_total": 3,
+    "road_issues": 2,
+    "litter_issues": 1,
+    "container_issues": 0,
+    "tracked_video": "output/final_runs/Genclik_For_Gemini_10seconds_202605300351/Genclik_For_Gemini_10seconds_202605300351_tracked.mp4"
+  },
+  {
+    "video_id": "Genclik_For_Gemini_10seconds_202605300417",
+    "issues_total": 2,
+    "road_issues": 1,
+    "litter_issues": 1,
+    "container_issues": 0,
+    "tracked_video": "output/final_runs/Genclik_For_Gemini_10seconds_202605300417/Genclik_For_Gemini_10seconds_202605300417_tracked.mp4"
+  },
+  {
+    "video_id": "Genclik_For_Gemini_1_202605301254__1_",
+    "issues_total": 11,
+    "road_issues": 5,
+    "litter_issues": 1,
+    "container_issues": 5,
+    "tracked_video": "output/final_runs/Genclik_For_Gemini_1_202605301254__1_/Genclik_For_Gemini_1_202605301254 (1)_tracked.mp4"
+  },
+  {
+    "video_id": "Genclik_For_Gemini_1_202605301255",
+    "issues_total": 3,
+    "road_issues": 2,
+    "litter_issues": 0,
+    "container_issues": 1,
+    "tracked_video": "output/final_runs/Genclik_For_Gemini_1_202605301255/Genclik_For_Gemini_1_202605301255_tracked.mp4"
+  },
+  {
+    "video_id": "Genclik_For_Gemini_202605292155",
+    "issues_total": 4,
+    "road_issues": 4,
+    "litter_issues": 0,
+    "container_issues": 0,
+    "tracked_video": "output/final_runs/Genclik_For_Gemini_202605292155/Genclik_For_Gemini_202605292155_tracked.mp4"
+  },
+  {
+    "video_id": "Genclik_For_Gemini_202605292231",
+    "issues_total": 5,
+    "road_issues": 4,
+    "litter_issues": 1,
+    "container_issues": 0,
+    "tracked_video": "output/final_runs/Genclik_For_Gemini_202605292231/Genclik_For_Gemini_202605292231_tracked.mp4"
+  },
+  {
+    "video_id": "Genclik_For_Gemini_202605300131",
+    "issues_total": 0,
+    "road_issues": 0,
+    "litter_issues": 0,
+    "container_issues": 0,
+    "tracked_video": "output/final_runs/Genclik_For_Gemini_202605300131/Genclik_For_Gemini_202605300131_tracked.mp4"
+  },
+  {
+    "video_id": "Genclik_For_Gemini_202605300132",
+    "issues_total": 5,
+    "road_issues": 4,
+    "litter_issues": 1,
+    "container_issues": 0,
+    "tracked_video": "output/final_runs/Genclik_For_Gemini_202605300132/Genclik_For_Gemini_202605300132_tracked.mp4"
+  }
+]

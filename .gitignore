@@ -27,3 +27,7 @@ env/
 # Local database (will be regenerated)
 *.db
 *.sqlite3
+
+# Model weights (large; downloaded, not source)
+models/
+*.pt
