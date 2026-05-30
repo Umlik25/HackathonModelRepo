@@ -7,8 +7,12 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-import cv2
 import numpy as np
+
+try:
+    import cv2
+except ModuleNotFoundError as exc:
+    raise unittest.SkipTest("opencv-python-headless is not installed in this environment") from exc
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))

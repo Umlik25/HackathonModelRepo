@@ -137,7 +137,9 @@ Hackathon/
 │   ├── tracking.py          # MultiDetectorTracker: merged detections → BoT-SORT/ByteTrack
 │   ├── tracklet_builder.py  # group tracked detections by (video_id, track_id, category)
 │   ├── issue_fusion.py      # IssueFusionAggregator + Issue (confirm + dedup → unique issues)
-│   ├── api.py               # minimal FastAPI API for problems/photos/videos
+│   ├── stream_service.py    # frame-by-frame microservice session: frames+GPS → issues
+│   ├── backend_client.py    # sends confirmed issues to the main backend
+│   ├── api.py               # FastAPI: legacy outputs + streaming run/frame/finish endpoints
 │   └── gps.py               # simulated Narimanov route (real-extraction TODO)
 ├── models/                  # YOLO weights (gitignored, large; downloaded)
 │   ├── road_damage_rdd.pt   # RDD2022 (crack types + potholes)
@@ -150,7 +152,8 @@ Hackathon/
 └── output/                  # issues.json + issues/<id>.jpg + tracked MP4, gitignored
 ```
 The pipeline reads a video from anywhere and writes results into `output/` by default.
-*(The REST API server that exposes the contract will be added under `src/` next.)*
+The FastAPI service can also accept encoded frames with per-frame GPS and push
+confirmed unique issues to the main backend.
 
 ---
 
@@ -172,10 +175,21 @@ python3 src/pipeline.py samples/video.mp4 --stride 2     # process every 2nd fra
 python3 src/pipeline.py samples/video.mp4 --no-litter    # road damage only
 python3 src/pipeline.py samples/video.mp4 --tracker bytetrack
 python3 src/pipeline.py samples/demo.mp4 --scene-cuts 10,20
+
+# Run the microservice:
+python3 -m uvicorn api:app --app-dir src --host 0.0.0.0 --port 8000
 ```
 
 **No API key needed** — detection runs fully locally. CPU note: use `--stride 2`/`3`
 for faster iteration on a long video.
+
+**Backend push config:** put these in `.env` (see `.env.example`) when the
+microservice should POST issues to the main backend:
+`BACKEND_BASE_URL`, `BACKEND_ISSUES_PATH`, optional `BACKEND_API_KEY`,
+`BACKEND_TIMEOUT_SEC`, and `OPENWAVE_SOURCE`.
+Optional VLM review can be enabled per run with `verify_mode=off|suspicious|all`;
+provider keys such as `NVIDIA_API_KEY` also live in `.env`. VLM runs only on
+final issue candidates after fusion, never on every frame.
 
 ---
 
@@ -239,7 +253,11 @@ review. We do not pretend all 16 categories are reliable without training.
 
 **Integration contract: REST API (FastAPI).** Full spec in
 `docs/integration_contract.md`. The teammate's map calls `GET /problems`
-(+ `/photos/{id}.jpg`, and optional `/problems/stream` for live mode).
+(+ `/photos/{id}.jpg`). The live microservice flow is `POST /runs`, repeated
+`POST /runs/{run_id}/frames` with encoded frame bytes + GPS query params, then
+`POST /runs/{run_id}/finish` to finalize and optionally send issues to the backend.
+For simpler integration, `POST /video-runs` accepts a full raw `.mp4` upload and
+runs the existing core pipeline internally before returning/sending final issues.
 
 ## 9. Roadmap
 
@@ -252,8 +270,10 @@ review. We do not pretend all 16 categories are reliable without training.
   photos + tracked MP4 + rule-based priority/deadline/review. Verified on the
   real video (4 unique road issues; a 92-frame pothole stays one issue). Optional
   Roboflow detectors (cat 7/14/1) wired but inactive until weights are dropped in.
-- [ ] **Step 3** — Expose `issues.json` via REST API (FastAPI) per the contract.
-- [ ] **Step 4** — Live detection mode during the pitch.
+- [x] **Step 3** — Expose `issues.json` via REST API (FastAPI) per the contract,
+  and add streaming run/frame/finish endpoints for a microservice flow.
+- [x] **Step 4** — Live detection mode foundation: `StreamDetectionSession`
+  accepts frames + GPS, fuses unique issues, and can POST them to the backend.
 - [ ] **Step 5** — Integrate with the teammate's map & test end-to-end.
 - [ ] **Step 6** — Demo polish + 5-minute pitch.
 - [ ] **(stretch)** — Add the optional Roboflow weights (bins/sidewalk/wall); tune
